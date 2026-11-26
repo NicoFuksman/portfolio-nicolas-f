@@ -1,0 +1,32 @@
+<svg width="189" height="138" viewBox="0 0 189 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="00 Portada" clip-path="url(#clip0_17_2)">
+<g id="Birrete" filter="url(#filter0_d_17_2)">
+<rect id="Base birrete" x="52.8516" y="45.5109" width="84.9727" height="47.4847" rx="8.99711" transform="rotate(8 52.8516 45.5109)" fill="#14141F"/>
+<g id="Tabla birrete">
+<path d="M100.49 11.8259L180.288 54.5877L91.7941 73.6978L11.9961 30.9359L100.49 11.8259Z" fill="#14141F"/>
+<mask id="stroke0_17_2" fill="white">
+<path d="M100.49 11.8259L180.288 54.5877L91.7941 73.6978L11.9961 30.9359L100.49 11.8259Z"/>
+</mask>
+<path d="M100.49 11.8259L180.288 54.5877L91.7941 73.6978L11.9961 30.9359L100.49 11.8259Z" stroke-width="1.99936" stroke="#FFF3E0" stroke-opacity="0.25" mask="url(#stroke0_17_2)"/>
+</g>
+<circle id="Bot&#195;&#179;n" cx="96.1766" cy="42.5144" r="4.49855" fill="#EE8A3E"/>
+<rect id="Cord&#195;&#179;n" x="96.1765" y="42.5144" width="2.4992" height="49.9839" rx="0.999678" transform="rotate(70 96.1765 42.5144)" fill="#EE8A3E"/>
+<rect id="Cord&#195;&#179;n colgante" x="141.853" y="47.9243" width="2.4992" height="42.9862" rx="0.999678" transform="rotate(8 141.853 47.9243)" fill="#EE8A3E"/>
+<rect id="Borla" x="132.823" y="87.0353" width="8.99711" height="23.9923" rx="2.99904" transform="rotate(8 132.823 87.0353)" fill="#EE8A3E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_17_2" x="-11.652" y="-5.99807" width="208.283" height="161.488" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.99807"/>
+<feGaussianBlur stdDeviation="5.99807"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_17_2"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_17_2" result="shape"/>
+</filter>
+<clipPath id="clip0_17_2">
+<rect width="1920" height="1080" fill="white" transform="translate(-1731.66 -121)"/>
+</clipPath>
+</defs>
+</svg>

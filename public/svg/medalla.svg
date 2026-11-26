@@ -1,0 +1,24 @@
+<svg width="144" height="206" viewBox="0 0 144 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="00 Portada">
+<g id="Medalla">
+<rect id="Cinta roja" x="60.8702" y="3.3266" width="32" height="92" rx="3" transform="rotate(12 60.8702 3.3266)" fill="#D63B3B"/>
+<rect id="Cinta azul" x="96.0835" y="10.8114" width="32" height="92" rx="3" transform="rotate(12 96.0835 10.8114)" fill="#3366CC"/>
+<g id="Medalla disco" filter="url(#filter0_d_17_2)">
+<circle cx="70.0095" cy="123.861" r="43" fill="#F2B63A" stroke-width="6" stroke="#C2851A"/>
+</g>
+<circle id="Anillo" cx="70.0095" cy="123.861" r="30.5" stroke-width="3" stroke="#C2851A"/>
+<path id="N&#195;&#186;mero" d="M80.996 112.906L69.1464 143.102L61.5964 141.497L70.7835 118.115L70.6001 118.076L61.9723 120.715L64.4326 114.401L73.9809 111.414L80.996 112.906Z" fill="#08142E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_17_2" x="0" y="65.8513" width="140.019" height="140.019" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="12"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_17_2"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_17_2" result="shape"/>
+</filter>
+</defs>
+</svg>

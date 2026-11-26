@@ -1,0 +1,33 @@
+<svg width="170" height="206" viewBox="0 0 170 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="00 Portada">
+<g id="Trofeo">
+<mask id="stroke0_17_2" fill="white">
+<path d="M56 71C56 89.2254 43.464 104 28 104C12.536 104 0 89.2254 0 71C0 52.7746 12.536 38 28 38C43.464 38 56 52.7746 56 71Z"/>
+</mask>
+<ellipse id="Asa" cx="28" cy="71" rx="28" ry="33" stroke-width="24" stroke="#F2B63A" mask="url(#stroke0_17_2)"/>
+<mask id="stroke1_17_2" fill="white">
+<path d="M170 71C170 89.2254 157.464 104 142 104C126.536 104 114 89.2254 114 71C114 52.7746 126.536 38 142 38C157.464 38 170 52.7746 170 71Z"/>
+</mask>
+<ellipse id="Asa_2" cx="142" cy="71" rx="28" ry="33" stroke-width="24" stroke="#F2B63A" mask="url(#stroke1_17_2)"/>
+<g id="Copa" filter="url(#filter0_d_17_2)">
+<path d="M30 30C30 26.6863 32.6863 24 36 24H134C137.314 24 140 26.6863 140 30V81C140 111.376 115.376 136 85 136V136C54.6243 136 30 111.376 30 81V30Z" fill="#F2B63A"/>
+</g>
+<rect id="Borde copa" x="23" y="16" width="124" height="16" rx="6" fill="#C2851A"/>
+<rect id="Pie" x="72" y="136" width="26" height="44" rx="4" fill="#C2851A"/>
+<rect id="Base 1" x="37" y="172" width="96" height="16" rx="5" fill="#F2B63A"/>
+<rect id="Base 2" x="23" y="184" width="124" height="22" rx="6" fill="#C2851A"/>
+<path id="Estrella" d="M85 56L90.1638 71.8926H106.874L93.3552 81.7148L98.5191 97.6074L85 87.7852L71.4809 97.6074L76.6448 81.7148L63.1257 71.8926H79.8362L85 56Z" fill="#FFF3E0"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_17_2" x="6" y="12" width="158" height="160" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="12"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_17_2"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_17_2" result="shape"/>
+</filter>
+</defs>
+</svg>
