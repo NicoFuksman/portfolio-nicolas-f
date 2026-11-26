@@ -1,0 +1,12 @@
+<svg width="151" height="120" viewBox="0 0 151 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="01 Sobre m&#195;&#173;">
+<g id="L&#195;&#161;piz">
+<rect id="Goma" y="91.7722" width="26" height="34" rx="6" transform="rotate(-35 0 91.7722)" fill="#D63B3B"/>
+<rect id="Virola" x="21.2979" y="76.8592" width="16" height="34" transform="rotate(-35 21.2979 76.8592)" fill="#F2B63A"/>
+<rect id="Cuerpo" x="34.4043" y="67.682" width="84" height="34" transform="rotate(-35 34.4043 67.682)" fill="#F0C48F"/>
+<rect id="L&#195;&#173;nea" x="43.0081" y="79.9693" width="84" height="4" transform="rotate(-35 43.0081 79.9693)" fill="#B9753A"/>
+<path id="Punta" d="M103.213 19.5016L140.815 13.9256L122.715 47.3528L103.213 19.5016Z" fill="#FFF3E0" stroke="black"/>
+<path id="Mina" d="M127.544 15.8936L140.815 13.9256L134.427 25.7234L127.544 15.8936Z" fill="#08142E" stroke="black"/>
+</g>
+</g>
+</svg>
