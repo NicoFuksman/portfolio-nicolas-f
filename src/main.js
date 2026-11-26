@@ -349,8 +349,78 @@ function scrollAnimations() {
 }
 
 /* ------------------------------------------------------------
+   7. Franjas de tablero con una torre que avanza al bajar
+   Cada franja se divide en casillas iguales (cuadradas).
+   La torre salta una casilla a la derecha a medida que bajás.
+   ------------------------------------------------------------ */
+function setupCheckers() {
+  const strips = $$('.checker').map((el) => {
+    el.classList.add('is-ready');
+    const rook = document.createElement('img');
+    rook.className = 'checker__rook';
+    rook.src = '/piezas/wr.svg';
+    rook.alt = '';
+    el.append(rook);
+    return { el, rook, n: 0, size: 0, square: -1 };
+  });
+
+  const build = () => {
+    strips.forEach((s) => {
+      const width = s.el.clientWidth;
+      const n = Math.max(8, Math.round(width / 44)); // casillas de ~44px
+      s.size = width / n;
+      s.el.style.setProperty('--sq', `${s.size}px`);
+      if (n !== s.n) {
+        s.el.querySelectorAll('.checker__sq').forEach((c) => c.remove());
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < n; i++) {
+          const c = document.createElement('span');
+          c.className = 'checker__sq';
+          frag.append(c);
+        }
+        s.el.prepend(frag);
+        s.n = n;
+      }
+      s.square = -1; // forzar reubicación
+    });
+    move(true);
+  };
+
+  const move = (instant = false) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    strips.forEach((s) => {
+      const square = Math.min(s.n - 1, Math.floor(progress * s.n));
+      if (square === s.square) return;
+      s.square = square;
+      const x = square * s.size;
+      if (instant || reduceMotion) {
+        gsap.set(s.rook, { x, y: 0 });
+      } else {
+        // pequeño salto, como cuando movés una pieza
+        gsap.to(s.rook, { x, duration: 0.35, ease: 'power2.inOut', overwrite: 'auto' });
+        gsap.fromTo(s.rook, { y: 0 }, { y: -s.size * 0.3, duration: 0.17, ease: 'power1.out', yoyo: true, repeat: 1 });
+      }
+    });
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      move();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', build);
+  build();
+}
+
+/* ------------------------------------------------------------
    Arranque
    ------------------------------------------------------------ */
+setupCheckers();
 setupMail();
 setupLightbox();
 setupActiveNav();

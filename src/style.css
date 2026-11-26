@@ -177,20 +177,37 @@ nav + .nav__cta {
   }
 }
 
-/* ---------- Franja de tablero (separador) ---------- */
+/* ---------- Franja de tablero (separador) ----------
+   main.js la divide en casillas iguales (todas cuadradas)
+   y le agrega la torre que avanza al bajar. */
 .checker {
-  height: 40px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--brown) 0 48px,
-    var(--tan) 48px 96px
-  );
-  animation: checker-slide 6s linear infinite;
+  --sq: 40px;
+  position: relative;
+  display: flex;
+  height: var(--sq);
+  overflow: hidden;
+  background-image: repeating-linear-gradient(90deg, var(--brown) 0 40px, var(--tan) 40px 80px);
 }
-@keyframes checker-slide {
-  to {
-    background-position: 96px 0;
-  }
+.checker.is-ready {
+  background: none;
+}
+.checker__sq {
+  flex: 1 1 0;
+  background: var(--brown);
+}
+.checker__sq:nth-child(even) {
+  background: var(--tan);
+}
+.checker__rook {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sq);
+  height: var(--sq);
+  padding: 0;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* ---------- Secciones ---------- */
