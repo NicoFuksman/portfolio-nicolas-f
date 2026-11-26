@@ -735,3 +735,222 @@ nav + .nav__cta {
   rotate: 2deg;
   aspect-ratio: 9 / 18.5;
 }
+
+/* ============================================================
+   MODELO LEGISLATIVO
+   ============================================================ */
+.legis__media {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.legis__cert {
+  rotate: -3deg;
+  aspect-ratio: 474 / 350;
+}
+.legis__selfie {
+  rotate: 3deg;
+  aspect-ratio: 9 / 16;
+}
+
+/* ============================================================
+   INGLÉS (certificado)
+   ============================================================ */
+.cert-wrap {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+}
+.cert {
+  width: min(100%, 560px);
+  padding: clamp(24px, 3.4vw, 44px);
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-display);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  rotate: 3deg;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+.cert__tag {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.cert__exam {
+  margin: 14px 0 6px;
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(24px, 2.8vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.cert__org {
+  margin: 0;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid rgba(8, 20, 46, 0.15);
+  font-weight: 500;
+  font-size: 16px;
+  color: rgba(8, 20, 46, 0.7);
+}
+.cert dl {
+  margin: 0;
+}
+.cert dt {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.cert dd {
+  margin: 4px 0 0;
+  font-weight: 800;
+  font-size: clamp(15px, 1.4vw, 19px);
+  text-transform: uppercase;
+}
+.cert__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 20px 0;
+}
+.cert__full {
+  grid-column: 1 / -1;
+}
+.cert__results {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+}
+.cert__results > div {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--cream);
+}
+.cert__results dt {
+  opacity: 0.85;
+}
+.cert__results dd {
+  text-transform: none;
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+.contact {
+  justify-content: center;
+  text-align: center;
+  min-height: 90svh;
+}
+.contact__board {
+  position: absolute;
+  inset: 0;
+  background-image: conic-gradient(rgba(255, 243, 224, 0.05) 25%, transparent 0 50%, rgba(255, 243, 224, 0.05) 0 75%, transparent 0);
+  background-size: 180px 180px;
+  mask-image: radial-gradient(ellipse at center, transparent 20%, #000 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 20%, #000 75%);
+}
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.contact__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(56px, 13vw, 220px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.contact__lead {
+  margin: 20px 0 36px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  color: rgba(255, 243, 224, 0.8);
+}
+.contact__mail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 34px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(18px, 2.6vw, 40px);
+  text-decoration: none;
+  box-shadow: 0 24px 60px rgba(238, 138, 62, 0.35);
+  transition: transform 0.25s;
+}
+.contact__mail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  translate: -120% 0;
+  animation: shine 4s ease-in-out infinite 1.5s;
+}
+@keyframes shine {
+  0%, 60% { translate: -120% 0; }
+  100% { translate: 120% 0; }
+}
+.contact__mail:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+.contact__mail svg {
+  flex: none;
+  transition: translate 0.25s;
+}
+.contact__mail:hover svg {
+  translate: 6px 0;
+}
+.contact__copy {
+  margin-top: 18px;
+  padding: 8px 16px;
+  border: 1.5px solid rgba(255, 243, 224, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.contact__copy:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+@media (max-width: 900px) {
+  .legis__media {
+    max-width: 520px;
+  }
+  .cert {
+    rotate: 1.5deg;
+  }
+  .contact__mail {
+    padding: 16px 22px;
+    gap: 10px;
+  }
+}
