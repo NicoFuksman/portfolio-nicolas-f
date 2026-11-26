@@ -57,8 +57,8 @@
             </ul>
           </div>
 
-          <div class="hero__art" aria-hidden="true">
-            <div class="board">
+          <div class="hero__art">
+            <div class="board" aria-hidden="true">
             <span class="board__sq"></span>
             <span class="board__sq is-dark"></span>
             <span class="board__sq"></span>
@@ -124,16 +124,20 @@
             <span class="board__sq is-dark"></span>
             <span class="board__sq"></span>
             </div>
-            <span class="deco deco--pi" data-depth="1.4">π</span>
-            <span class="deco deco--sigma" data-depth="0.8">∑</span>
-            <span class="deco deco--pyth" data-depth="0.6">a² + b² = c²</span>
-            <img class="deco deco--tri" data-depth="0.7" src="/svg/triangulo.svg" alt="" />
-            <span class="deco deco--div" data-depth="1.1">÷</span>
-            <span class="deco deco--mul" data-depth="0.9">×</span>
-            <img class="deco deco--cap" data-depth="1.6" src="/svg/birrete.svg" alt="" />
-            <img class="deco deco--trophy" data-depth="1.2" src="/svg/trofeo.svg" alt="" />
-            <img class="deco deco--medal" data-depth="1.5" src="/svg/medalla.svg" alt="" />
-            <img class="deco deco--scroll" data-depth="1" src="/svg/diploma.svg" alt="" />
+            <span aria-hidden="true" class="deco deco--pi" data-depth="1.4">π</span>
+            <span aria-hidden="true" class="deco deco--sigma" data-depth="0.8">∑</span>
+            <span aria-hidden="true" class="deco deco--pyth" data-depth="0.6">a² + b² = c²</span>
+            <img aria-hidden="true" class="deco deco--tri" data-depth="0.7" src="/svg/triangulo.svg" alt="" />
+            <span aria-hidden="true" class="deco deco--div" data-depth="1.1">÷</span>
+            <span aria-hidden="true" class="deco deco--mul" data-depth="0.9">×</span>
+            <img aria-hidden="true" class="deco deco--cap" data-depth="1.6" src="/svg/birrete.svg" alt="" />
+            <img aria-hidden="true" class="deco deco--trophy" data-depth="1.2" src="/svg/trofeo.svg" alt="" />
+            <img aria-hidden="true" class="deco deco--medal" data-depth="1.5" src="/svg/medalla.svg" alt="" />
+            <img aria-hidden="true" class="deco deco--scroll" data-depth="1" src="/svg/diploma.svg" alt="" />
+            <button class="board__play" type="button" aria-label="Jugar una partida de ajedrez">
+              <img src="/piezas/wn.svg" alt="" />
+              <span class="board__play-tip" aria-hidden="true">¿Jugamos?</span>
+            </button>
           </div>
         </div>
         <a class="hero__down" href="#sobre-mi" aria-label="Bajar a Sobre mí">

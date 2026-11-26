@@ -146,7 +146,7 @@ function heroIntro() {
   const squares = $$('.board__sq');
   const decos = $$('.deco');
 
-  gsap.set(['.hero__eyebrow', '.hero__name', '.hero__index', '.board', ...decos], { visibility: 'visible' });
+  gsap.set(['.hero__eyebrow', '.hero__name', '.hero__index', '.board', '.board__play', ...decos], { visibility: 'visible' });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.from('.hero__eyebrow', { y: 20, opacity: 0, duration: 0.6 })
@@ -169,6 +169,7 @@ function heroIntro() {
       stagger: { each: 0.07, from: 'random' },
     }, '-=0.8')
     .from('.hero__down', { opacity: 0, y: -10, duration: 0.6 }, '-=0.3')
+    .from('.board__play', { scale: 0, rotate: -90, duration: 0.6, ease: 'back.out(2.5)' }, '-=0.4')
     .add(() => floatDecos(decos));
 
   // la flechita de "Bajá" se mueve suave todo el tiempo
@@ -418,8 +419,28 @@ function setupCheckers() {
 }
 
 /* ------------------------------------------------------------
+   8. Easter egg: tocar el caballito del tablero abre una partida
+   El código del ajedrez se descarga recién cuando alguien lo usa.
+   ------------------------------------------------------------ */
+function setupChessEasterEgg() {
+  const button = $('.board__play');
+  const board = $('.hero .board');
+  if (!button || !board) return;
+  let gamePromise = null;
+
+  const start = async () => {
+    gamePromise ??= import('./chess-game.js').then((m) => m.createChessGame({ reduceMotion }));
+    const game = await gamePromise;
+    game.open(board);
+  };
+  button.addEventListener('click', start);
+  board.addEventListener('click', start);
+}
+
+/* ------------------------------------------------------------
    Arranque
    ------------------------------------------------------------ */
+setupChessEasterEgg();
 setupCheckers();
 setupMail();
 setupLightbox();
