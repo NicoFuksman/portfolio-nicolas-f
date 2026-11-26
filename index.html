@@ -7,6 +7,10 @@
     <meta name="description" content="Portfolio personal de Nicolás Fuksman: matemática, dibujo, ajedrez, Modelo Legislativo e inglés." />
     <meta name="theme-color" content="#08142E" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Oculta la portada un instante para que la animación de entrada no "parpadee".
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>

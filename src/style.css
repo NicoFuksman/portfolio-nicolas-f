@@ -954,3 +954,104 @@ nav + .nav__cta {
     gap: 10px;
   }
 }
+
+/* ============================================================
+   ANIMACIONES (apoyo para main.js)
+   ============================================================ */
+.motion .hero__eyebrow,
+.motion .hero__name,
+.motion .hero__index,
+.motion .board,
+.motion .deco {
+  visibility: hidden;
+}
+.char {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.08em 0.12em;
+  margin: 0 -0.08em -0.12em;
+  vertical-align: top;
+}
+.char__in {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------- Visor de fotos ---------- */
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+}
+.lightbox::backdrop {
+  background: rgba(4, 10, 24, 0.92);
+  backdrop-filter: blur(6px);
+}
+.lightbox__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: 82dvh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.lightbox__caption {
+  max-width: 60ch;
+  text-align: center;
+  font-size: 16px;
+  color: rgba(255, 243, 224, 0.8);
+}
+.lightbox__close,
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 243, 224, 0.1);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  justify-self: center;
+}
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: var(--orange);
+  color: var(--navy);
+}
+@media (max-width: 600px) {
+  .lightbox[open] {
+    grid-template-columns: 44px 1fr 44px;
+  }
+  .lightbox__nav {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+}
