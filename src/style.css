@@ -474,11 +474,25 @@ nav + .nav__cta {
   cursor: pointer;
 }
 
+/* piezas de la partida guardada sobre el tablero de la portada */
+.board__pieces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.board__piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 0.6%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
 /* botón escondido (easter egg) para jugar al ajedrez */
 .board__play {
   position: absolute;
-  right: 3%;
-  bottom: 5%;
+  right: -10%;
+  bottom: 14%;
   z-index: 4;
   display: grid;
   place-items: center;

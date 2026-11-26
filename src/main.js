@@ -421,15 +421,68 @@ function setupCheckers() {
 /* ------------------------------------------------------------
    8. Easter egg: tocar el caballito del tablero abre una partida
    El código del ajedrez se descarga recién cuando alguien lo usa.
+   Al salir, la posición queda dibujada en el tablero de la portada,
+   y se guarda en el navegador para retomarla (incluso otro día).
    ------------------------------------------------------------ */
+const SAVE_KEY = 'nf-partida';
+
+function loadSavedGame() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVE_KEY)) || null;
+  } catch {
+    return null;
+  }
+}
+
+function saveGame(state) {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch {
+    /* sin almacenamiento disponible: la partida dura mientras la página esté abierta */
+  }
+}
+
+function drawHeroPieces(board, pieces, animate) {
+  let layer = $('.board__pieces', board);
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.className = 'board__pieces';
+    board.append(layer);
+  }
+  layer.innerHTML = '';
+  const imgs = pieces.map(({ sq, piece }) => {
+    const img = document.createElement('img');
+    img.className = 'board__piece';
+    img.src = `/piezas/${piece}.svg`;
+    img.alt = '';
+    img.style.left = `${'abcdefgh'.indexOf(sq[0]) * 12.5}%`;
+    img.style.top = `${(8 - Number(sq[1])) * 12.5}%`;
+    layer.append(img);
+    return img;
+  });
+  if (animate && !reduceMotion && imgs.length) {
+    gsap.from(imgs, { scale: 0, opacity: 0, duration: 0.4, ease: 'back.out(2)', stagger: { each: 0.015, from: 'random' } });
+  }
+}
+
 function setupChessEasterEgg() {
   const button = $('.board__play');
   const board = $('.hero .board');
   if (!button || !board) return;
-  let gamePromise = null;
 
+  const saved = loadSavedGame();
+  if (saved?.pieces?.length) drawHeroPieces(board, saved.pieces, false);
+
+  let gamePromise = null;
   const start = async () => {
-    gamePromise ??= import('./chess-game.js').then((m) => m.createChessGame({ reduceMotion }));
+    gamePromise ??= import('./chess-game.js').then((m) =>
+      m.createChessGame({
+        reduceMotion,
+        savedPgn: saved?.pgn,
+        onChange: saveGame,
+        onClose: (pieces) => drawHeroPieces(board, pieces, true),
+      })
+    );
     const game = await gamePromise;
     game.open(board);
   };

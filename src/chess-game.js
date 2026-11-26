@@ -12,8 +12,16 @@ const NAMES = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 
 const COLOR = { w: 'blanco', b: 'negro' };
 const pieceSrc = (p) => `/piezas/${p.color}${p.type}.svg`;
 
-export function createChessGame({ reduceMotion }) {
+export function createChessGame({ reduceMotion, savedPgn, onChange, onClose }) {
   const game = new Chess();
+  // si había una partida guardada, la retomamos donde quedó
+  if (savedPgn) {
+    try {
+      game.loadPgn(savedPgn);
+    } catch {
+      game.reset();
+    }
+  }
   let flipped = false;
   let selected = null;
   let busy = false;
@@ -139,10 +147,15 @@ export function createChessGame({ reduceMotion }) {
     $('[data-act="undo"]').disabled = game.history().length === 0;
   }
 
+  // posición actual en formato simple: [{ sq: 'e4', piece: 'wp' }, …]
+  const snapshot = () =>
+    game.board().flat().filter(Boolean).map((p) => ({ sq: p.square, piece: p.color + p.type }));
+
   function render() {
     renderSquares();
     renderPieces();
     renderStatus();
+    onChange?.({ pgn: game.pgn(), pieces: snapshot() });
   }
 
   /* ---------- jugar ---------- */
@@ -304,6 +317,7 @@ export function createChessGame({ reduceMotion }) {
     const finish = () => {
       dialog.close();
       document.documentElement.classList.remove('is-playing');
+      onClose?.(snapshot());
     };
     if (reduceMotion) return finish();
     gsap.to(dialog, { opacity: 0, duration: 0.25, onComplete: () => { finish(); gsap.set(dialog, { opacity: 1 }); } });
