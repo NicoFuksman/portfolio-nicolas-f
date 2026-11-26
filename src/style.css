@@ -633,3 +633,105 @@ nav + .nav__cta {
   border-color: #111;
   background: #000;
 }
+
+/* ============================================================
+   DIBUJO
+   ============================================================ */
+.drawing .section__inner {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+.drawing .text {
+  font-size: clamp(16px, 1.15vw, 18px);
+}
+.prize {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 36px;
+}
+.prize__photo {
+  flex: none;
+  width: 116px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.prize__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery figure {
+  margin: 0;
+}
+.gallery__row {
+  display: grid;
+  gap: 16px;
+  align-items: end;
+}
+.gallery__row--years {
+  grid-template-columns: 0.85fr 1.35fr 0.75fr;
+}
+.gallery__row--years .photo {
+  aspect-ratio: 3 / 3.5;
+  width: 100%;
+}
+.gallery__row--years .is-wide .photo {
+  aspect-ratio: 4 / 3;
+}
+.gallery__row--years figure:nth-child(1) .photo { rotate: -2deg; }
+.gallery__row--years figure:nth-child(3) .photo { rotate: 2deg; }
+.gallery__title {
+  margin: 40px 0 12px;
+  text-align: right;
+}
+.gallery__row--recent {
+  grid-template-columns: 0.8fr 1fr 1fr;
+}
+.gallery__row--recent .photo {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+}
+.gallery__row--recent .photo:nth-child(2) { rotate: 1.5deg; }
+
+/* ============================================================
+   AJEDREZ
+   ============================================================ */
+.chess__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: conic-gradient(rgba(255, 243, 224, 0.035) 25%, transparent 0 50%, rgba(255, 243, 224, 0.035) 0 75%, transparent 0);
+  background-size: 160px 160px;
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 0.9fr;
+  gap: 16px;
+  align-items: center;
+}
+.collage__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.collage__col .photo:first-child {
+  aspect-ratio: 237 / 381;
+}
+.collage__col .photo:last-child {
+  aspect-ratio: 9 / 20;
+}
+.collage__tall {
+  aspect-ratio: 9 / 16;
+}
+.collage__tall--tilt {
+  rotate: 2deg;
+  aspect-ratio: 9 / 18.5;
+}
