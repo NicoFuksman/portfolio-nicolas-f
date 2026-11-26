@@ -1055,3 +1055,46 @@ nav + .nav__cta {
     font-size: 24px;
   }
 }
+
+/* ---------- Ajustes finos para celular ---------- */
+@media (max-width: 900px) {
+  .drawing .section__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery__title {
+    text-align: left;
+  }
+  .collage {
+    max-width: 560px;
+  }
+  .contact {
+    min-height: 75svh;
+  }
+}
+@media (max-width: 600px) {
+  .stats {
+    gap: 14px 26px;
+  }
+  .stat__num {
+    font-size: 40px;
+  }
+  .stat__label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .gallery__row {
+    gap: 10px;
+  }
+  .photo img {
+    border-width: 3px;
+    border-radius: 10px;
+  }
+  .cert__results {
+    grid-template-columns: 1fr;
+  }
+  .cert__results > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}
